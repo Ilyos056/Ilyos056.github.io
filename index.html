@@ -55,3 +55,45 @@
 </head>
 <body class="lock">
 
+  <!-- ===== Preloader ===== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <p class="preloader__text"><span class="preloader__prompt">&gt;</span> <span id="preloader-typed"></span><span class="preloader__cursor">_</span></p>
+      <div class="preloader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ===== Matrix rain background ===== -->
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <div class="progress" id="progress"></div>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo"><span class="logo__prompt">&gt;</span> ilyos<span class="logo__accent">.dev</span></a>
+      <nav class="nav" id="nav" aria-label="Navigatsiya">
+        <a href="#about" data-i18n="nav.about">Haqimda</a>
+        <a href="#services" data-i18n="nav.services">Xizmatlar</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
+        <a href="#projects" data-i18n="nav.projects">Loyihalar</a>
+        <a href="#contact" data-i18n="nav.contact">Aloqa</a>
+      </nav>
+      <div class="header__right">
+        <div class="lang" id="lang-switcher">
+          <button data-lang="uz" class="active">UZ</button>
+          <button data-lang="en">EN</button>
+          <button data-lang="ru">RU</button>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Light/Dark rejim">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="17" height="17"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn--primary btn--sm header__cta" data-i18n="hero.cta1">Bog'lanish</a>
+        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
