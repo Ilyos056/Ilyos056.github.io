@@ -97,3 +97,47 @@
     </div>
   </header>
 
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="blob blob--1"></div>
+      <div class="blob blob--2"></div>
+      <div class="hero__grid-bg"></div>
+    </div>
+    <div class="container hero__grid">
+      <div class="hero__text intro">
+        <span class="badge">
+          <span class="badge__dot"></span>
+          <span data-i18n="hero.badge">Yangi loyihalar uchun ochiqman</span>
+        </span>
+        <h1 class="hero__title" id="hero-title">Ilyosjon Lutfiyev</h1>
+        <p class="hero__role"><span id="hero-role-text">Fullstack Developer</span><span class="cursor">_</span></p>
+        <p class="hero__subtitle" data-i18n="hero.subtitle">
+          Java/Spring Boot va zamonaviy web texnologiyalar bilan saytlar,
+          Telegram botlar va mobil ilovalar yarataman — g'oyadan to ishga tushirishgacha.
+        </p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--primary" data-i18n="hero.cta1">Bog'lanish</a>
+          <a href="#projects" class="btn btn--ghost" data-i18n="hero.cta2">Loyihalarim</a>
+        </div>
+        <p class="hero__hint" data-i18n="hero.hint">Terminalga "help" deb yozib ko'ring →</p>
+      </div>
+
+      <div class="terminal intro-terminal" id="terminal-window">
+        <div class="terminal__bar">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--yellow"></span>
+          <span class="dot dot--green"></span>
+          <span class="terminal__title">ilyos@portfolio: ~</span>
+        </div>
+        <div class="terminal__body" id="terminal-body">
+          <div id="terminal-output"></div>
+          <div class="terminal__input-line">
+            <span class="terminal__prompt">ilyos@portfolio:~$</span>
+            <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" aria-label="terminal">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
