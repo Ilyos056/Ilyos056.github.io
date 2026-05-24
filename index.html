@@ -505,3 +505,78 @@
     </div>
   </section>
 
+  <!-- ===== Contact ===== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact reveal">
+        <div class="contact__glow" aria-hidden="true"></div>
+        <span class="badge">
+          <span class="badge__dot"></span>
+          <span data-i18n="hero.badge">Yangi loyihalar uchun ochiqman</span>
+        </span>
+        <h2 class="contact__title" data-i18n="contact.title">Keling, loyihangizni birga quramiz</h2>
+        <p class="contact__lead" data-i18n="contact.lead">Loyihangiz bormi? Yozing — 24 soat ichida javob beraman.</p>
+
+        <form class="contact__form" id="contact-form" novalidate>
+          <div class="contact__form-row">
+            <input type="text" id="cf-name" data-i18n-ph="form.name" placeholder="Ismingiz" aria-label="Ismingiz" required>
+            <input type="text" id="cf-contact" data-i18n-ph="form.contact" placeholder="Telegram yoki telefon" aria-label="Telegram yoki telefon">
+          </div>
+          <textarea id="cf-msg" rows="4" data-i18n-ph="form.msg" placeholder="Xabaringiz..." aria-label="Xabaringiz" required></textarea>
+          <!-- spam-botlar uchun tuzoq (odamlar ko'rmaydi) -->
+          <input type="text" id="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn btn--primary" data-i18n="form.send">Yuborish</button>
+          <p class="cf-status" id="cf-status" role="status"></p>
+        </form>
+
+        <p class="contact__or" data-i18n="form.or">— yoki to'g'ridan-to'g'ri yozing —</p>
+        <div class="contact__actions">
+          <a href="https://t.me/ilhomjonovich_723" class="btn btn--primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M21.95 4.27 18.7 19.4c-.24 1.07-.88 1.33-1.78.83l-4.93-3.63-2.38 2.29c-.26.26-.48.48-.99.48l.36-5.03 9.16-8.27c.4-.36-.09-.55-.62-.2L6.2 12.99l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57L20.58 2.6c.88-.33 1.65.2 1.37 1.67Z"/></svg>
+            Telegram
+          </a>
+          <a href="mailto:ilyoslutfiyev@gmail.com" class="btn btn--ghost">ilyoslutfiyev@gmail.com</a>
+        </div>
+        <div class="contact__phones">
+          <a href="tel:+998701350723">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.6 2.81.72A2 2 0 0 1 22 16.92Z"/></svg>
+            +998 70 135 07 23
+          </a>
+          <a href="tel:+998915570723">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.6 2.81.72A2 2 0 0 1 22 16.92Z"/></svg>
+            +998 91 557 07 23
+          </a>
+        </div>
+        <div class="contact__socials">
+          <a href="https://github.com/Ilyos056" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.05.78 2.13v3.16c0 .31.2.66.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/ilyos-lutfiyev-394741350/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Ilyosjon Lutfiyev. <span data-i18n="footer.made">Qahva va kod bilan yaratilgan</span></p>
+      <p class="footer__cmd">$ exit 0</p>
+    </div>
+  </footer>
+
+  <!-- ===== Cursor FX ===== -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <script src="js/main.js"></script>
+
+  <!-- 📊 Analytics (ixtiyoriy): goatcounter.com'da bepul account oching,
+       so'ng quyidagi qatorni kommentdan chiqarib KODINGIZ o'rniga o'z kodingizni yozing:
+  <script data-goatcounter="https://KODINGIZ.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  -->
+</body>
+</html>
