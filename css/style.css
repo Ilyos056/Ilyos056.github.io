@@ -302,3 +302,77 @@ html.light .theme-toggle .icon-sun { display: none; }
   transition: .3s;
 }
 
+/* ============ Buttons ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 30px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s, background .25s;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+.btn--primary {
+  background: var(--grad);
+  color: #04110b;
+  box-shadow: 0 8px 28px rgba(0, 255, 163, 0.22);
+}
+.btn--primary::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -80%;
+  width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left .55s ease;
+}
+.btn--primary:hover::before { left: 130%; }
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 42px rgba(0, 255, 163, 0.38);
+}
+.btn--ghost {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.02);
+}
+.btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(0, 255, 163, 0.05);
+  transform: translateY(-2px);
+}
+.btn--sm { padding: 9px 20px; font-size: 13.5px; border-radius: 10px; }
+
+/* ============ Badge ============ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 255, 163, 0.25);
+  background: rgba(0, 255, 163, 0.06);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+.badge__dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(0, 255, 163, 0.5);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0.45); }
+  70% { box-shadow: 0 0 0 9px rgba(0, 255, 163, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0); }
+}
+
