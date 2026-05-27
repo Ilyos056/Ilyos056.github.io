@@ -551,3 +551,136 @@ html.light .theme-toggle .icon-sun { display: none; }
   caret-color: var(--accent);
 }
 
+/* ============ Marquee ============ */
+.marquee {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.015);
+  overflow: hidden;
+  padding: 18px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+.marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__track span {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color .2s;
+}
+.marquee__track span:hover { color: var(--accent); }
+.marquee__track i {
+  font-style: normal;
+  color: var(--accent);
+  opacity: 0.5;
+  font-size: 11px;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ============ Sections ============ */
+.section { padding: 110px 0; position: relative; overflow: hidden; }
+.section--alt {
+  /* yarim shaffof — orqadagi matrix yomg'iri xira ko'rinib turadi */
+  background: rgba(8, 13, 24, 0.72);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+html.light .section--alt { background: rgba(236, 239, 245, 0.74); }
+
+.sec-head { margin-bottom: 56px; max-width: 640px; }
+.sec-head__label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 14px;
+}
+.sec-head h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  background: linear-gradient(180deg, #ffffff 40%, #aab6ca 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sec-head p { color: var(--muted); font-size: 16.5px; }
+
+/* ============ About ============ */
+.about {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.about__photo { display: flex; justify-content: center; }
+.about__ring {
+  position: relative;
+  width: min(300px, 100%);
+  flex-shrink: 0;
+  padding: 5px;
+  border-radius: 28px;
+  background: var(--grad);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 60px rgba(0, 255, 163, 0.15);
+  animation: float 5.5s ease-in-out infinite;
+}
+.about__ring img {
+  display: block;
+  width: 100%;
+  max-width: 290px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 18%; /* portret rasmda yuz yuqoriroqda */
+  border-radius: 24px;
+  filter: saturate(1.05);
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.about__cmd {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 16px;
+  opacity: .8;
+}
+.about__p { color: var(--muted); font-size: 16px; margin-bottom: 16px; max-width: 640px; }
+
+.about__btns { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.about__chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 28px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  transition: all .22s;
+}
+.chip:hover {
+  border-color: rgba(0, 255, 163, 0.4);
+  background: rgba(0, 255, 163, 0.06);
+  transform: translateY(-2px);
+}
+
