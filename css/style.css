@@ -1108,3 +1108,168 @@ html.light .timeline__card:hover { border-color: rgba(0, 163, 108, 0.45); }
   flex-wrap: wrap;
   margin-bottom: 32px;
 }
+/* ============ Contact form ============ */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 520px;
+  margin: 0 auto 30px;
+  text-align: left;
+}
+.contact__form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.contact__form input,
+.contact__form textarea {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 16px;
+  outline: none;
+  resize: vertical;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+html.light .contact__form input,
+html.light .contact__form textarea { background: rgba(255, 255, 255, 0.7); }
+.contact__form input::placeholder,
+.contact__form textarea::placeholder { color: var(--muted); opacity: .7; }
+.contact__form input:focus,
+.contact__form textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 255, 163, 0.12);
+}
+.contact__form button { align-self: center; min-width: 200px; justify-content: center; }
+#cf-hp { position: absolute; left: -9999px; opacity: 0; height: 0; padding: 0; border: 0; }
+
+.cf-status { font-size: 13.5px; text-align: center; min-height: 1.4em; margin: 0; }
+.cf-status.ok { color: var(--accent); }
+.cf-status.err { color: #ff6b6b; }
+
+.contact__or {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  opacity: .7;
+  margin-bottom: 24px;
+}
+
+.contact__phones {
+  display: flex;
+  gap: 12px 28px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.contact__phones a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color .2s, transform .2s;
+}
+.contact__phones a svg { color: var(--accent); flex-shrink: 0; }
+.contact__phones a:hover { color: var(--accent); transform: translateY(-2px); }
+
+.contact__socials { display: flex; gap: 14px; justify-content: center; }
+.contact__socials a {
+  width: 44px; height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.02);
+  transition: all .25s;
+}
+.contact__socials a:hover {
+  color: var(--accent);
+  border-color: rgba(0, 255, 163, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ============ Footer ============ */
+.footer { border-top: 1px solid var(--border); padding: 30px 0; }
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.footer__cmd { font-family: var(--font-mono); color: var(--accent); opacity: 0.65; }
+
+/* ============ Section background decorations ============ */
+.bg-deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+/* suzuvchi kod belgilari */
+.bg-deco__glyph {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text);
+  opacity: 0.05;
+  white-space: nowrap;
+  animation: glyphFloat var(--dur, 14s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes glyphFloat {
+  from { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  to { transform: translateY(-28px) rotate(calc(var(--rot, 0deg) + 7deg)); }
+}
+
+/* bo'limga xos ulkan xira belgi */
+.bg-deco__mark {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(150px, 24vw, 300px);
+  line-height: 1;
+  color: var(--text);
+  opacity: 0.028;
+}
+
+/* yumshoq rangli shar */
+.bg-deco__orb {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(85px);
+}
+.bg-deco__orb--a { background: rgba(0, 255, 163, 0.06); }
+.bg-deco__orb--b { background: rgba(124, 92, 255, 0.065); }
+.bg-deco__orb--c { background: rgba(0, 212, 255, 0.06); }
+
+html.light .bg-deco__glyph { opacity: 0.065; }
+html.light .bg-deco__mark { opacity: 0.04; }
+html.light .bg-deco__orb--a { background: rgba(0, 163, 108, 0.1); }
+html.light .bg-deco__orb--b { background: rgba(106, 76, 255, 0.09); }
+html.light .bg-deco__orb--c { background: rgba(0, 137, 207, 0.09); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-deco__glyph { animation: none; }
+}
+/* telefonda GPU tejash uchun sharlar o'chiq */
+@media (max-width: 700px) {
+  .bg-deco__orb { display: none; }
+}
+
