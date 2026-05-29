@@ -1273,3 +1273,78 @@ html.light .bg-deco__orb--c { background: rgba(0, 137, 207, 0.09); }
   .bg-deco__orb { display: none; }
 }
 
+/* ============ Cursor FX ============ */
+/* JS ishga tushgandagina tabiiy kursor yashiriladi (html.cursor-on) */
+html.cursor-on * { cursor: none !important; }
+
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9996;
+}
+
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--glow), 0 0 4px var(--accent);
+  z-index: 10003;
+  transition: opacity .25s, width .2s, height .2s;
+}
+.cursor-ring {
+  width: 38px; height: 38px;
+  border: 1.5px solid rgba(0, 255, 163, 0.45);
+  z-index: 10002;
+  transition: opacity .25s, width .3s ease, height .3s ease,
+    border-color .3s, background .3s;
+}
+html.cursor-on .cursor-dot.visible,
+html.cursor-on .cursor-ring.visible { opacity: 1; }
+
+/* interaktiv element ustida halqa kattalashadi */
+.cursor-ring.hover {
+  width: 60px; height: 60px;
+  border-color: var(--accent);
+  background: rgba(0, 255, 163, 0.07);
+  box-shadow: 0 0 24px rgba(0, 255, 163, 0.18);
+}
+.cursor-dot.hover { width: 5px; height: 5px; }
+
+/* bosganda qisqaradi */
+.cursor-ring.down { transform-origin: center; border-color: var(--accent2); }
+.cursor-dot.down { background: var(--accent2); }
+
+/* sensorli ekran va kam-animatsiya rejimida o'chiq */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  #fx-canvas, .cursor-dot, .cursor-ring { display: none !important; }
+  html.cursor-on * { cursor: auto !important; }
+}
+
+/* ============ Reveal animation ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s ease, transform .7s ease;
+  transition-delay: var(--d, 0s);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .cursor, .badge__dot, .blob, .about__ring { animation: none; }
+  .marquee__track { animation: none; }
+  .preloader { display: none; }
+  .intro > *, .intro-terminal, .hero__title .ch { opacity: 1 !important; animation: none !important; }
+}
+
