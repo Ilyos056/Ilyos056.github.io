@@ -128,3 +128,146 @@ const I18N = {
     "sub.process": "How I work — simple and transparent.",
     "pr1.title": "Talk",
     "pr1.desc": "I listen to your idea, we define goals and requirements.",
+    "pr2.title": "Plan",
+    "pr2.desc": "We agree on the technical solution, timeline and price.",
+    "pr3.title": "Build",
+    "pr3.desc": "I code step by step and keep you in the loop the whole time.",
+    "pr4.title": "Launch",
+    "pr4.desc": "We ship the project; support continues after launch.",
+    "contact.title": "Let's build your project together",
+    "contact.lead": "Have a project? Write me — I reply within 24 hours.",
+    "footer.made": "Made with coffee and code",
+    "about.cv": "View CV (PDF)",
+    "f.all": "All",
+    "sec.journey": "My journey",
+    "sub.journey": "A short timeline.",
+    "t1.title": "PDP University & GitHub",
+    "t1.desc": "Started studying at PDP University and my open-source journey on GitHub.",
+    "t2.title": "Deep dive into Java backend",
+    "t2.desc": "Full-architecture Spring Boot projects: DemirShop, MaxWay, ClickUp clones and Telegram bots.",
+    "t3.title": "Hackathons & AI",
+    "t3.desc": "Face Greeter (face recognition) at UZ Combinator Buildathon; AI predictor in FIFA 24 Rating Manager.",
+    "t4.title": "Pearson BTEC Level 3",
+    "t4.desc": "Completed the Full Stack Development programme — final project: CareTrack Clinic medical system.",
+    "form.name": "Your name",
+    "form.contact": "Telegram or phone",
+    "form.msg": "Your message...",
+    "form.send": "Send",
+    "form.or": "— or write me directly —",
+    "form.sent": "✓ Sent! I'll reply soon.",
+    "form.err": "Failed to send — please write on Telegram.",
+    "form.fallback": "Your mail app opened — send the message from there.",
+    "form.req": "Name and message are required.",
+  },
+  ru: {
+    "nav.about": "Обо мне",
+    "nav.services": "Услуги",
+    "nav.stack": "Стек",
+    "nav.projects": "Проекты",
+    "nav.contact": "Контакты",
+    "hero.badge": "Открыт для новых проектов",
+    "hero.subtitle": "Создаю сайты, Telegram-боты и мобильные приложения на Java/Spring Boot и современных веб-технологиях — от идеи до запуска.",
+    "hero.cta1": "Связаться",
+    "hero.cta2": "Мои проекты",
+    "hero.hint": 'Напишите "help" в терминале →',
+    "sec.about": "Обо мне",
+    "sub.about": "Краткое знакомство.",
+    "about.p1": "Я студент PDP University в Ташкенте, развиваюсь как fullstack-разработчик. Завершил программу Pearson BTEC Level 3 Full Stack Development — моим выпускным проектом стала медицинская система CareTrack Clinic.",
+    "about.p2": "На backend работаю с Java и Spring Boot, на frontend — с React. Участвую в хакатонах, таких как UZ Combinator Buildathon, и имею более 24 открытых проектов на GitHub.",
+    "about.c1": "Ташкент, Узбекистан",
+    "about.gh": "Мой GitHub",
+    "sec.services": "Услуги",
+    "sub.services": "От идеи до работающего продукта — полный цикл.",
+    "s1.title": "Сайты",
+    "s1.desc": "Лендинги, корпоративные сайты и сложные веб-приложения. Быстро, безопасно и с SEO-оптимизацией.",
+    "s2.title": "Telegram-боты",
+    "s2.desc": "Боты для заказов, посещаемости и управления. На Java и Python — автоматизирую ваш бизнес.",
+    "s3.title": "Мобильные / PWA приложения",
+    "s3.desc": "PWA и Android-приложения — из веба прямо в APK через Capacitor. Офлайн-режим и push-уведомления.",
+    "s4.title": "Backend / API",
+    "s4.desc": "Надёжные API на Spring Boot: model, DTO, service, controller, security — полная архитектура и базы данных.",
+    "sec.stack": "Технологии",
+    "sub.stack": "Инструменты, которые я использую каждый день.",
+    "sec.projects": "Проекты",
+    "sub.projects": "Мои лучшие работы на GitHub.",
+    "projects.more": "Смотреть все на GitHub →",
+    "p1.desc": "React SPA для управления рейтингами игроков FIFA 24 — с AI-предсказателем рейтинга, радарной диаграммой и FUT-картами.",
+    "p2.desc": "Система управления медицинскими записями (MRMS) — выпускной проект Pearson BTEC Level 3 Full Stack Development.",
+    "p3.desc": "Распознавание лиц, видеоплеер и умная система приветствия для входа в офис. Проект UZ Combinator Buildathon.",
+    "p4.desc": "PWA-планировщик дня для студентов: занятия, задачи, помодоро, экзамены и статистика.",
+    "p5.desc": "Android-версия Student Planner — упакована из PWA в APK с помощью Capacitor.",
+    "p6.desc": "Telegram-бот для автоматического учёта посещаемости — написан на Python.",
+    "st1": "GitHub репозиториев",
+    "st2": "языков программирования",
+    "st3": "хакатона",
+    "st4": "подписчиков GitHub",
+    "sec.process": "Процесс работы",
+    "sub.process": "Как я работаю — просто и прозрачно.",
+    "pr1.title": "Разговор",
+    "pr1.desc": "Слушаю вашу идею, определяем цели и требования.",
+    "pr2.title": "План",
+    "pr2.desc": "Согласуем техническое решение, сроки и цену.",
+    "pr3.title": "Разработка",
+    "pr3.desc": "Пишу код поэтапно и постоянно показываю прогресс.",
+    "pr4.title": "Запуск",
+    "pr4.desc": "Запускаем проект, поддержка продолжается.",
+    "contact.title": "Давайте построим ваш проект вместе",
+    "contact.lead": "Есть проект? Напишите — отвечу в течение 24 часов.",
+    "footer.made": "Сделано на кофе и коде",
+    "about.cv": "Открыть CV (PDF)",
+    "f.all": "Все",
+    "sec.journey": "Мой путь",
+    "sub.journey": "Краткая хронология.",
+    "t1.title": "PDP University и GitHub",
+    "t1.desc": "Начал учёбу в PDP University и путь open-source на GitHub.",
+    "t2.title": "Углубление в Java backend",
+    "t2.desc": "Spring Boot проекты с полной архитектурой: клоны DemirShop, MaxWay, ClickUp и Telegram-боты.",
+    "t3.title": "Хакатоны и AI",
+    "t3.desc": "Face Greeter (распознавание лиц) на UZ Combinator Buildathon; AI-предсказатель в FIFA 24 Rating Manager.",
+    "t4.title": "Pearson BTEC Level 3",
+    "t4.desc": "Завершил программу Full Stack Development — выпускной проект: медицинская система CareTrack Clinic.",
+    "form.name": "Ваше имя",
+    "form.contact": "Telegram или телефон",
+    "form.msg": "Ваше сообщение...",
+    "form.send": "Отправить",
+    "form.or": "— или напишите напрямую —",
+    "form.sent": "✓ Отправлено! Скоро отвечу.",
+    "form.err": "Не отправилось — напишите в Telegram.",
+    "form.fallback": "Открылось почтовое приложение — отправьте оттуда.",
+    "form.req": "Имя и сообщение обязательны.",
+  },
+};
+
+/* localStorage maxfiy rejimda xato berishi mumkin */
+const storage = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, val) { try { localStorage.setItem(key, val); } catch {} },
+};
+
+let currentLang = storage.get("lang") || "uz";
+
+function setLang(lang) {
+  if (!I18N[lang]) return;
+  currentLang = lang;
+  storage.set("lang", lang);
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (I18N[lang][key]) el.textContent = I18N[lang][key];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+    const key = el.dataset.i18nPh;
+    if (I18N[lang][key]) {
+      el.placeholder = I18N[lang][key];
+      el.setAttribute("aria-label", I18N[lang][key]);
+    }
+  });
+  document.querySelectorAll("#lang-switcher button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll("#lang-switcher button").forEach((b) => {
+  b.addEventListener("click", () => setLang(b.dataset.lang));
+});
+
