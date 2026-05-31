@@ -271,3 +271,28 @@ document.querySelectorAll("#lang-switcher button").forEach((b) => {
   b.addEventListener("click", () => setLang(b.dataset.lang));
 });
 
+/* ---------- Hero title: per-letter split ---------- */
+(() => {
+  const title = document.getElementById("hero-title");
+  const fullName = title.textContent.trim();
+  /* screen reader'lar ismni butun o'qishi uchun */
+  title.setAttribute("aria-label", fullName);
+  const words = fullName.split(" ");
+  title.textContent = "";
+  let i = 0;
+  words.forEach((word, w) => {
+    const wEl = document.createElement("span");
+    wEl.className = "word";
+    wEl.setAttribute("aria-hidden", "true");
+    [...word].forEach((ch) => {
+      const c = document.createElement("span");
+      c.className = "ch";
+      c.style.setProperty("--i", i++);
+      c.textContent = ch;
+      wEl.appendChild(c);
+    });
+    title.appendChild(wEl);
+    if (w < words.length - 1) title.appendChild(document.createTextNode(" "));
+  });
+})();
+
