@@ -296,3 +296,37 @@ document.querySelectorAll("#lang-switcher button").forEach((b) => {
   });
 })();
 
+/* ---------- Preloader ---------- */
+(() => {
+  const preloader = document.getElementById("preloader");
+  const typed = document.getElementById("preloader-typed");
+  const text = "ilyos.dev";
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function finish() {
+    preloader.classList.add("done");
+    document.body.classList.remove("lock");
+    document.body.classList.add("loaded");
+    setTimeout(() => preloader.remove(), 700);
+  }
+
+  if (reduced) {
+    finish();
+    return;
+  }
+
+  let i = 0;
+  const iv = setInterval(() => {
+    typed.textContent = text.slice(0, ++i);
+    if (i >= text.length) {
+      clearInterval(iv);
+      setTimeout(finish, 500);
+    }
+  }, 90);
+
+  /* safety: never block the page longer than 3s */
+  setTimeout(() => {
+    if (!document.body.classList.contains("loaded")) finish();
+  }, 3000);
+})();
+
