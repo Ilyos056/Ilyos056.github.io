@@ -349,3 +349,27 @@ if (document.documentElement.classList.contains("light") && themeMeta) {
   themeMeta.content = "#f5f7fb";
 }
 
+/* ---------- Hero role rotation ---------- */
+const ROLES = {
+  uz: ["Fullstack Developer", "Java / Spring Boot dasturchisi", "Telegram bot yaratuvchisi", "Web & Mobile dasturchisi"],
+  en: ["Fullstack Developer", "Java / Spring Boot Developer", "Telegram Bot Builder", "Web & Mobile Developer"],
+  ru: ["Fullstack-разработчик", "Java / Spring Boot разработчик", "Создатель Telegram-ботов", "Web & Mobile разработчик"],
+};
+(() => {
+  const el = document.getElementById("hero-role-text");
+  if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let role = 0, chr = el.textContent.length, deleting = true;
+  function tick() {
+    const list = ROLES[currentLang] || ROLES.uz;
+    const word = list[role % list.length];
+    chr += deleting ? -1 : 1;
+    el.textContent = word.slice(0, Math.max(chr, 0));
+    let delay = deleting ? 38 : 72;
+    if (!deleting && chr >= word.length) { delay = 2400; deleting = true; }
+    else if (deleting && chr <= 0) { deleting = false; role++; delay = 380; }
+    setTimeout(tick, delay);
+  }
+  /* preloader va hero kirish animatsiyasidan keyin boshlanadi */
+  setTimeout(tick, 4200);
+})();
+
