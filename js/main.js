@@ -373,3 +373,22 @@ const ROLES = {
   setTimeout(tick, 4200);
 })();
 
+/* ---------- Live GitHub stats ---------- */
+(() => {
+  fetch("https://api.github.com/users/Ilyos056")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((u) => {
+      if (!u) return;
+      [
+        [document.getElementById("stat-repos"), u.public_repos],
+        [document.getElementById("stat-followers"), u.followers],
+      ].forEach(([el, val]) => {
+        if (!el || !val) return;
+        el.dataset.count = val;
+        /* hisoblagich allaqachon ishlagan bo'lsa — to'g'ridan-to'g'ri yangilaymiz */
+        if (el.classList.contains("counted")) el.textContent = val;
+      });
+    })
+    .catch(() => {}); /* offline bo'lsa statik raqamlar qoladi */
+})();
+
