@@ -330,3 +330,22 @@ document.querySelectorAll("#lang-switcher button").forEach((b) => {
   }, 3000);
 })();
 
+/* ---------- Theme (dark/light) ---------- */
+const themeToggle = document.getElementById("theme-toggle");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+function setTheme(light) {
+  document.documentElement.classList.toggle("light", light);
+  storage.set("theme", light ? "light" : "dark");
+  if (themeMeta) themeMeta.content = light ? "#f5f7fb" : "#050810";
+}
+
+themeToggle.addEventListener("click", () =>
+  setTheme(!document.documentElement.classList.contains("light"))
+);
+
+/* head'dagi inline skript klassni qo'ygan bo'lsa, meta'ni ham moslab olamiz */
+if (document.documentElement.classList.contains("light") && themeMeta) {
+  themeMeta.content = "#f5f7fb";
+}
+
