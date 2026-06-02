@@ -408,3 +408,55 @@ const ROLES = {
   );
 })();
 
+/* ---------- Contact form ---------- */
+/* ⚠️ Telegram'ga to'g'ridan-to'g'ri xabar olish uchun: @BotFather'dan bot
+   yarating, token va o'z chat_id'ingizni quyiga yozing. Bo'sh qolsa —
+   forma email (mailto) orqali ishlaydi. */
+const TG_FORM = { botToken: "", chatId: "" };
+
+(() => {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+  const status = document.getElementById("cf-status");
+  const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.uz[k];
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (document.getElementById("cf-hp").value) return; /* spam-bot tuzoq */
+    const name = document.getElementById("cf-name").value.trim();
+    const contact = document.getElementById("cf-contact").value.trim();
+    const msg = document.getElementById("cf-msg").value.trim();
+    if (!name || !msg) {
+      status.textContent = t("form.req");
+      status.className = "cf-status err";
+      return;
+    }
+    const text = `📩 Portfolio'dan yangi xabar\n👤 ${name}\n📞 ${contact || "-"}\n\n${msg}`;
+
+    if (TG_FORM.botToken && TG_FORM.chatId) {
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${TG_FORM.botToken}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: TG_FORM.chatId, text }),
+        });
+        if (!res.ok) throw new Error("tg error");
+        status.textContent = t("form.sent");
+        status.className = "cf-status ok";
+        form.reset();
+      } catch {
+        status.textContent = t("form.err");
+        status.className = "cf-status err";
+      }
+    } else {
+      /* token sozlanmagan — email orqali yuborish */
+      location.href =
+        "mailto:ilyoslutfiyev@gmail.com?subject=" +
+        encodeURIComponent("Portfolio: " + name) +
+        "&body=" + encodeURIComponent(text);
+      status.textContent = t("form.fallback");
+      status.className = "cf-status ok";
+    }
+  });
+})();
+
