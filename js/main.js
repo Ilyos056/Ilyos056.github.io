@@ -392,3 +392,19 @@ const ROLES = {
     .catch(() => {}); /* offline bo'lsa statik raqamlar qoladi */
 })();
 
+/* ---------- Project filters ---------- */
+(() => {
+  const btns = document.querySelectorAll("#project-filters button");
+  btns.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      btns.forEach((b) => b.classList.toggle("active", b === btn));
+      const cat = btn.dataset.filter;
+      document.querySelectorAll(".project").forEach((p) => {
+        const show = cat === "all" || (p.dataset.cat || "").split(" ").includes(cat);
+        p.classList.toggle("hidden", !show);
+        if (show) p.classList.add("visible"); /* reveal kutib qolmasin */
+      });
+    })
+  );
+})();
+
