@@ -516,3 +516,156 @@ document.querySelectorAll(".glow-card").forEach((card) => {
   });
 });
 
+/* ---------- Stats counters ---------- */
+function animateCount(el) {
+  el.classList.add("counted");
+  const target = +el.dataset.count;
+  const duration = 1400;
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min((now - start) / duration, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const statsObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        animateCount(e.target);
+        statsObserver.unobserve(e.target);
+      }
+    });
+  },
+  { threshold: 0.5 }
+);
+document.querySelectorAll(".stat__num").forEach((el) => statsObserver.observe(el));
+
+/* ---------- Terminal ---------- */
+const termOutput = document.getElementById("terminal-output");
+const termInput = document.getElementById("terminal-input");
+const termBody = document.getElementById("terminal-body");
+
+const PROMPT = "ilyos@portfolio:~$";
+
+function termLine(text, cls = "line--out") {
+  const div = document.createElement("div");
+  div.className = "line " + cls;
+  div.textContent = text;
+  termOutput.appendChild(div);
+  termBody.scrollTop = termBody.scrollHeight;
+  return div;
+}
+
+function termCmdLine(cmd) {
+  const div = document.createElement("div");
+  div.className = "line line--cmd";
+  const p = document.createElement("span");
+  p.className = "terminal__prompt";
+  p.textContent = PROMPT;
+  div.appendChild(p);
+  div.appendChild(document.createTextNode(" " + cmd));
+  termOutput.appendChild(div);
+  termBody.scrollTop = termBody.scrollHeight;
+}
+
+/* typing animation for the intro */
+function typeCommand(cmd, output, done) {
+  const div = document.createElement("div");
+  div.className = "line line--cmd";
+  const p = document.createElement("span");
+  p.className = "terminal__prompt";
+  p.textContent = PROMPT;
+  div.appendChild(p);
+  const txt = document.createTextNode(" ");
+  div.appendChild(txt);
+  termOutput.appendChild(div);
+
+  let i = 0;
+  const iv = setInterval(() => {
+    txt.textContent = " " + cmd.slice(0, ++i);
+    termBody.scrollTop = termBody.scrollHeight;
+    if (i >= cmd.length) {
+      clearInterval(iv);
+      setTimeout(() => {
+        output.forEach((o) => termLine(o.text, o.cls));
+        done && setTimeout(done, 350);
+      }, 250);
+    }
+  }, 55);
+}
+
+const COMMANDS = {
+  help: () => [
+    { text: "Mavjud buyruqlar / available commands:", cls: "line--out" },
+    { text: "  whoami     — kim ekanimni bilish", cls: "line--out" },
+    { text: "  stack      — texnologiyalarim", cls: "line--out" },
+    { text: "  projects   — loyihalar bo'limiga o'tish", cls: "line--out" },
+    { text: "  github     — GitHub profilimni ochish", cls: "line--out" },
+    { text: "  cv         — CV'ni ochish (PDF)", cls: "line--out" },
+    { text: "  contact    — bog'lanish ma'lumotlari", cls: "line--out" },
+    { text: "  snake      — 🐍 ilon o'yini!", cls: "line--out" },
+    { text: "  penalty    — ⚽ penalti o'yini!", cls: "line--out" },
+    { text: "  theme      — light/dark rejim", cls: "line--out" },
+    { text: "  lang       — til (lang uz|en|ru)", cls: "line--out" },
+    { text: "  matrix     — yomg'irni kuchaytirish", cls: "line--out" },
+    { text: "  clear      — terminalni tozalash", cls: "line--out" },
+  ],
+  whoami: () => [
+    { text: "Ilyosjon Lutfiyev — Fullstack Developer", cls: "line--ok" },
+    { text: "PDP University · Toshkent, O'zbekiston 🇺🇿", cls: "line--out" },
+  ],
+  stack: () => [
+    { text: "Java · Spring Boot · Python · React", cls: "line--out" },
+    { text: "JavaScript · TypeScript · PWA · Capacitor", cls: "line--out" },
+    { text: "PostgreSQL · MySQL · OpenCV · Git", cls: "line--out" },
+  ],
+  github: () => {
+    window.open("https://github.com/Ilyos056", "_blank", "noopener");
+    return [{ text: "→ github.com/Ilyos056 ochildi", cls: "line--ok" }];
+  },
+  contact: () => [
+    { text: "telegram : t.me/ilhomjonovich_723", cls: "line--ok" },
+    { text: "tel      : +998 70 135 07 23", cls: "line--ok" },
+    { text: "tel      : +998 91 557 07 23", cls: "line--ok" },
+    { text: "email    : ilyoslutfiyev@gmail.com", cls: "line--ok" },
+    { text: "github   : github.com/Ilyos056", cls: "line--ok" },
+  ],
+  projects: () => {
+    document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+    return [{ text: "→ loyihalar bo'limiga o'tildi", cls: "line--ok" }];
+  },
+  clear: () => {
+    termOutput.innerHTML = "";
+    return [];
+  },
+  sudo: () => [{ text: "Bunga ruxsat yo'q 😄 (permission denied)", cls: "line--out" }],
+  cv: () => {
+    window.open("cv.html", "_blank", "noopener");
+    return [{ text: "→ CV ochildi", cls: "line--ok" }];
+  },
+  theme: () => {
+    setTheme(!document.documentElement.classList.contains("light"));
+    return [{ text: "→ rejim almashtirildi", cls: "line--ok" }];
+  },
+  lang: (args) => {
+    const l = (args[0] || "").toLowerCase();
+    if (I18N[l]) {
+      setLang(l);
+      return [{ text: `→ til o'zgartirildi: ${l}`, cls: "line--ok" }];
+    }
+    return [{ text: "foydalanish: lang uz | en | ru", cls: "line--out" }];
+  },
+  matrix: () => {
+    const c = document.getElementById("matrix-canvas");
+    const boosted = c.style.opacity === "0.55";
+    c.style.opacity = boosted ? "" : "0.55";
+    return [{ text: boosted ? "→ yomg'ir normal holatga qaytdi" : "→ wake up, neo... 🟢", cls: "line--ok" }];
+  },
+  coffee: () => [{ text: "☕ qahva damlanyapti... kod davom etadi!", cls: "line--ok" }],
+  snake: () => startSnake(),
+  penalty: () => startPenalty(),
+  futbol: () => startPenalty(),
+};
+
