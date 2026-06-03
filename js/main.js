@@ -460,3 +460,59 @@ const TG_FORM = { botToken: "", chatId: "" };
   });
 })();
 
+/* ---------- Header scroll state + progress bar ---------- */
+const header = document.getElementById("header");
+const progress = document.getElementById("progress");
+
+function onScroll() {
+  header.classList.toggle("scrolled", window.scrollY > 10);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* ---------- Mobile menu ---------- */
+const burger = document.getElementById("burger");
+const nav = document.getElementById("nav");
+burger.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+});
+nav.querySelectorAll("a").forEach((a) =>
+  a.addEventListener("click", () => {
+    nav.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+  })
+);
+
+/* ---------- Scroll reveal (staggered) ---------- */
+document.querySelectorAll(".reveal").forEach((el) => {
+  const siblings = el.parentElement
+    ? [...el.parentElement.children].filter((c) => c.classList.contains("reveal"))
+    : [el];
+  el.style.setProperty("--d", (siblings.indexOf(el) % 6) * 0.08 + "s");
+});
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        revealObserver.unobserve(e.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+/* ---------- Cursor spotlight on cards ---------- */
+document.querySelectorAll(".glow-card").forEach((card) => {
+  card.addEventListener("mousemove", (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", e.clientX - r.left + "px");
+    card.style.setProperty("--my", e.clientY - r.top + "px");
+  });
+});
+
