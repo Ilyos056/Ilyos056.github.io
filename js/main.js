@@ -758,3 +758,136 @@ function startSnake() {
   return [{ text: "🐍 Snake boshlandi! WASD yoki strelkalar bilan boshqaring.", cls: "line--ok" }];
 }
 
+/* ---------- Penalti o'yini (terminal ichida) ---------- */
+let penaltyActive = false;
+function startPenalty() {
+  if (penaltyActive || snakeActive) return [{ text: "o'yin allaqachon ketyapti!", cls: "line--out" }];
+  penaltyActive = true;
+
+  const TOTAL = 5;
+  let shot = 0;
+  let goals = 0;
+  let busy = false;
+
+  const wrap = document.createElement("div");
+  const pre = document.createElement("pre");
+  pre.className = "penalty-grid";
+  const info = document.createElement("div");
+  info.className = "line line--out";
+  wrap.appendChild(pre);
+  wrap.appendChild(info);
+  termOutput.appendChild(wrap);
+
+  /* zona: 0 — chap, 1 — o'rta, 2 — o'ng */
+  function drawField(ball, keeper, msg) {
+    const cell = (z) => {
+      const b = ball === z, k = keeper === z;
+      if (b && k) return "  🧤⚽  ";
+      if (b) return "   ⚽   ";
+      if (k) return "   🧤   ";
+      return "        ";
+    };
+    pre.textContent =
+      "╔════════╦════════╦════════╗\n" +
+      `║${cell(0)}║${cell(1)}║${cell(2)}║\n` +
+      "╚════════╩════════╩════════╝\n" +
+      (ball === null ? "              ⚽\n" : "\n") +
+      "  [A] chap   [S] o'rta   [D] o'ng";
+    info.textContent = msg;
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+
+  function end(finalMsg) {
+    document.removeEventListener("keydown", onKey, true);
+    penaltyActive = false;
+    termLine(finalMsg, "line--ok");
+    termInput.focus();
+  }
+
+  function finalVerdict() {
+    const v =
+      goals >= 5 ? "Messi darajasi! 🐐" :
+      goals === 4 ? "Zo'r natija! 🔥" :
+      goals === 3 ? "Yomon emas! 👏" :
+      "Mashq qilish kerak 😅";
+    end(`O'yin tugadi: ${goals}/${TOTAL} gol. ${v}`);
+  }
+
+  function kick(z) {
+    if (busy) return;
+    busy = true;
+    shot++;
+    /* darvozabon tasodifiy tomonga sakraydi */
+    const keeper = (Math.random() * 3) | 0;
+    const isGoal = keeper !== z;
+    if (isGoal) goals++;
+    drawField(z, keeper, `${isGoal ? "⚽ GOOOL!" : "🧤 Saqlab qoldi!"}   ${shot}/${TOTAL} · gollar: ${goals}`);
+    setTimeout(() => {
+      busy = false;
+      if (shot >= TOTAL) finalVerdict();
+      else drawField(null, 1, `Zarba ${shot + 1}/${TOTAL} — tomonni tanlang (q — chiqish)`);
+    }, 1100);
+  }
+
+  function onKey(e) {
+    const k = e.key.toLowerCase();
+    if (k === "q" || k === "escape") {
+      e.preventDefault();
+      end(`o'yin to'xtatildi. gollar: ${goals}/${shot}`);
+      return;
+    }
+    const map = {
+      a: 0, arrowleft: 0, "1": 0,
+      s: 1, arrowdown: 1, "2": 1,
+      d: 2, arrowright: 2, "3": 2,
+    };
+    if (k in map) {
+      e.preventDefault();
+      kick(map[k]);
+    }
+  }
+  document.addEventListener("keydown", onKey, true);
+
+  drawField(null, 1, `Zarba 1/${TOTAL} — tomonni tanlang (q — chiqish)`);
+  return [{ text: "⚽ Penalti! 5 ta zarba — A/S/D, strelkalar yoki 1/2/3 bilan tepiing.", cls: "line--ok" }];
+}
+
+function runCommand(raw) {
+  const cmd = raw.trim().toLowerCase();
+  if (!cmd) return;
+  termCmdLine(raw);
+  const parts = cmd.split(/\s+/);
+  const handler = COMMANDS[parts[0]];
+  if (handler) {
+    handler(parts.slice(1)).forEach((o) => termLine(o.text, o.cls));
+  } else {
+    termLine(`buyruq topilmadi: ${cmd}. "help" yozib ko'ring`, "line--out");
+  }
+  termBody.scrollTop = termBody.scrollHeight;
+}
+
+termInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    runCommand(termInput.value);
+    termInput.value = "";
+  }
+});
+
+/* clicking anywhere in the terminal focuses the input */
+termBody.addEventListener("click", () => termInput.focus());
+
+/* intro animation: whoami → uptime (starts after preloader) */
+setTimeout(() => {
+  typeCommand(
+    "whoami",
+    [
+      { text: "Ilyosjon Lutfiyev — Fullstack Developer", cls: "line--ok" },
+      { text: "PDP University · web · bots · mobile", cls: "line--out" },
+    ],
+    () =>
+      typeCommand("git stats", [
+        { text: "24+ repo · 5+ til · 2+ hackathon", cls: "line--ok" },
+      ])
+  );
+}, 2300);
+
