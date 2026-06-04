@@ -669,3 +669,92 @@ const COMMANDS = {
   futbol: () => startPenalty(),
 };
 
+/* ---------- Snake o'yini (terminal ichida) ---------- */
+let snakeActive = false;
+function startSnake() {
+  if (snakeActive || penaltyActive) return [{ text: "o'yin allaqachon ketyapti!", cls: "line--out" }];
+  snakeActive = true;
+
+  const W = 26, H = 12;
+  const wrap = document.createElement("div");
+  const pre = document.createElement("pre");
+  pre.className = "snake-grid";
+  const score = document.createElement("div");
+  score.className = "line line--out";
+  wrap.appendChild(pre);
+  wrap.appendChild(score);
+  termOutput.appendChild(wrap);
+
+  let snake = [{ x: 5, y: 6 }];
+  let dir = { x: 1, y: 0 };
+  let nextDir = dir;
+  let food = null;
+  let pts = 0;
+  let timer;
+
+  function placeFood() {
+    do {
+      food = { x: (Math.random() * W) | 0, y: (Math.random() * H) | 0 };
+    } while (snake.some((s) => s.x === food.x && s.y === food.y));
+  }
+  placeFood();
+
+  function draw() {
+    let out = "";
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        if (snake.some((s) => s.x === x && s.y === y)) out += "█";
+        else if (food.x === x && food.y === y) out += "◆";
+        else out += "·";
+      }
+      out += "\n";
+    }
+    pre.textContent = out;
+    score.textContent = `ochko: ${pts}   (WASD/strelkalar · q — chiqish)`;
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+
+  function end(msg) {
+    clearInterval(timer);
+    document.removeEventListener("keydown", onKey, true);
+    snakeActive = false;
+    termLine(`${msg} yakuniy ochko: ${pts} 🏆`, "line--ok");
+    termInput.focus();
+  }
+
+  function onKey(e) {
+    const k = e.key.toLowerCase();
+    if (k === "q" || k === "escape") { e.preventDefault(); end("o'yin to'xtatildi."); return; }
+    const map = {
+      arrowup: { x: 0, y: -1 }, w: { x: 0, y: -1 },
+      arrowdown: { x: 0, y: 1 }, s: { x: 0, y: 1 },
+      arrowleft: { x: -1, y: 0 }, a: { x: -1, y: 0 },
+      arrowright: { x: 1, y: 0 }, d: { x: 1, y: 0 },
+    };
+    const d = map[k];
+    if (d) {
+      e.preventDefault();
+      if (d.x !== -dir.x || d.y !== -dir.y) nextDir = d; /* orqaga burilib bo'lmaydi */
+    }
+  }
+  document.addEventListener("keydown", onKey, true);
+
+  timer = setInterval(() => {
+    dir = nextDir;
+    const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+    if (head.x < 0 || head.x >= W || head.y < 0 || head.y >= H ||
+        snake.some((s) => s.x === head.x && s.y === head.y)) {
+      draw();
+      end("o'yin tugadi!");
+      return;
+    }
+    snake.unshift(head);
+    if (head.x === food.x && head.y === food.y) { pts += 10; placeFood(); }
+    else snake.pop();
+    draw();
+  }, 140);
+
+  draw();
+  return [{ text: "🐍 Snake boshlandi! WASD yoki strelkalar bilan boshqaring.", cls: "line--ok" }];
+}
+
