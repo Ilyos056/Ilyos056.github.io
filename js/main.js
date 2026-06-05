@@ -1000,3 +1000,150 @@ setTimeout(() => {
   });
 })();
 
+/* ---------- Cursor FX: maxsus kursor + uchqun zarrachalar ---------- */
+(() => {
+  const fine = window.matchMedia("(pointer: fine)").matches;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!fine || reduced) return;
+
+  const dot = document.getElementById("cursor-dot");
+  const ring = document.getElementById("cursor-ring");
+  const canvas = document.getElementById("fx-canvas");
+  if (!dot || !ring || !canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  document.documentElement.classList.add("cursor-on");
+
+  /* --- canvas o'lchami (retina uchun) --- */
+  let dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  /* --- holat --- */
+  let mx = -100, my = -100;   // sichqoncha
+  let rx = -100, ry = -100;   // halqa (kechikib ergashadi)
+  let dx = -100, dy = -100;   // nuqta (tez ergashadi)
+  let lastX = -100, lastY = -100;
+  let shown = false;
+
+  const DARK_COLORS = ["0,255,163", "0,212,255", "124,92,255"];
+  const LIGHT_COLORS = ["0,150,100", "0,125,195", "98,70,235"];
+  const isLight = () => document.documentElement.classList.contains("light");
+  const palette = () => (isLight() ? LIGHT_COLORS : DARK_COLORS);
+  const particles = [];
+  const MAX_PARTICLES = 110;
+
+  function spawn(x, y, count) {
+    for (let i = 0; i < count && particles.length < MAX_PARTICLES; i++) {
+      particles.push({
+        x: x + (Math.random() - 0.5) * 6,
+        y: y + (Math.random() - 0.5) * 6,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: (Math.random() - 0.5) * 0.9 - 0.35,
+        size: 1.2 + Math.random() * 2.2,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.02,
+        color: (() => { const c = palette(); return c[(Math.random() * c.length) | 0]; })(),
+      });
+    }
+  }
+
+  window.addEventListener("mousemove", (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    if (!shown) {
+      shown = true;
+      rx = dx = mx; ry = dy = my;
+      dot.classList.add("visible");
+      ring.classList.add("visible");
+    }
+    /* harakat masofasiga qarab uchqun sochish */
+    const dist = Math.hypot(mx - lastX, my - lastY);
+    if (dist > 7) {
+      spawn(mx, my, Math.min(2, Math.round(dist / 14) + 1));
+      lastX = mx; lastY = my;
+    }
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => {
+    shown = false;
+    dot.classList.remove("visible");
+    ring.classList.remove("visible");
+  });
+
+  /* interaktiv elementlarda halqa kattalashadi */
+  const INTERACTIVE = "a, button, .tag, .chip, .project, input";
+  document.addEventListener("mouseover", (e) => {
+    if (e.target.closest(INTERACTIVE)) {
+      dot.classList.add("hover");
+      ring.classList.add("hover");
+    }
+  });
+  document.addEventListener("mouseout", (e) => {
+    if (e.target.closest(INTERACTIVE)) {
+      dot.classList.remove("hover");
+      ring.classList.remove("hover");
+    }
+  });
+
+  document.addEventListener("mousedown", () => {
+    dot.classList.add("down");
+    ring.classList.add("down");
+  });
+  document.addEventListener("mouseup", () => {
+    dot.classList.remove("down");
+    ring.classList.remove("down");
+  });
+
+  /* --- chizish sikli --- */
+  function frame() {
+    /* kursor: nuqta tez, halqa yumshoq kechikish bilan */
+    dx += (mx - dx) * 0.55;
+    dy += (my - dy) * 0.55;
+    rx += (mx - rx) * 0.16;
+    ry += (my - ry) * 0.16;
+    dot.style.transform = `translate(${dx}px, ${dy}px) translate(-50%, -50%)`;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+
+    /* zarrachalar: light mode'da "lighter" oqarib ko'rinmaydi */
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.globalCompositeOperation = isLight() ? "source-over" : "lighter";
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.004;
+      p.life -= p.decay;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      const r = p.size * p.life;
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3);
+      g.addColorStop(0, `rgba(${p.color},${0.55 * p.life})`);
+      g.addColorStop(1, `rgba(${p.color},0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r * 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- PWA service worker ---------- */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
+/* ---------- Footer year ---------- */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- Init lang ---------- */
+if (currentLang !== "uz") setLang(currentLang);
