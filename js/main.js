@@ -891,3 +891,112 @@ setTimeout(() => {
   );
 }, 2300);
 
+/* ---------- Matrix rain background ---------- */
+(() => {
+  const canvas = document.getElementById("matrix-canvas");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!canvas || reduced) return;
+  const ctx = canvas.getContext("2d");
+
+  const CHARS = "01<>{}[]();$#=/*+ilyosdev";
+  const FONT = 15;
+  const COL_W = FONT * 1.6;
+  let cols = 0;
+  let drops = [];
+  let speeds = [];
+
+  function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    cols = Math.ceil(innerWidth / COL_W);
+    drops = Array.from({ length: cols }, () => Math.random() * -(innerHeight / FONT));
+    speeds = Array.from({ length: cols }, () => 0.35 + Math.random() * 0.45);
+    ctx.fillStyle = "rgba(0,0,0,0)";
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  let last = 0;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (t - last < 50) return; /* ~20fps — silliq va yengil */
+    last = t;
+
+    const light = document.documentElement.classList.contains("light");
+    /* iz qoldirib o'chirish (trail effekti) */
+    ctx.fillStyle = light ? "rgba(245,247,251,0.18)" : "rgba(5,8,16,0.18)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.font = FONT + 'px "JetBrains Mono", monospace';
+    for (let i = 0; i < cols; i++) {
+      const ch = CHARS[(Math.random() * CHARS.length) | 0];
+      const y = drops[i] * FONT;
+      /* har ustunning bosh belgisi yorqinroq */
+      ctx.fillStyle = light ? "rgba(0,140,95,0.75)" : "rgba(0,255,163,0.85)";
+      ctx.fillText(ch, i * COL_W, y);
+      if (y > canvas.height && Math.random() > 0.972) {
+        drops[i] = Math.random() * -8;
+        speeds[i] = 0.35 + Math.random() * 0.45;
+      }
+      drops[i] += speeds[i];
+    }
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- Section background decorations ---------- */
+(() => {
+  const GLYPHS = ["</>", "{ }", "=>", ";", "#", "$", "( )", "[ ]", "01", "10", "&&", "//"];
+  const MARKS = {
+    about: "{ }",
+    services: "</>",
+    stack: "#",
+    projects: "[ ]",
+    process: "=>",
+    contact: ";",
+  };
+
+  document.querySelectorAll(".hero, .section, .stats-band").forEach((sec, idx) => {
+    const deco = document.createElement("div");
+    deco.className = "bg-deco";
+    deco.setAttribute("aria-hidden", "true");
+
+    /* bo'limga xos ulkan belgi */
+    if (MARKS[sec.id]) {
+      const m = document.createElement("span");
+      m.className = "bg-deco__mark";
+      m.textContent = MARKS[sec.id];
+      const right = idx % 2 === 0;
+      m.style[right ? "right" : "left"] = "-2%";
+      m.style.top = "6%";
+      m.style.transform = `rotate(${right ? -8 : 8}deg)`;
+      deco.appendChild(m);
+    }
+
+    /* yumshoq rangli shar (hero'da blob'lar bor, shar shart emas) */
+    if (!sec.classList.contains("hero")) {
+      const orb = document.createElement("span");
+      orb.className = "bg-deco__orb bg-deco__orb--" + ["a", "b", "c"][idx % 3];
+      orb.style[idx % 2 ? "left" : "right"] = "-130px";
+      orb.style[idx % 3 ? "bottom" : "top"] = "-110px";
+      deco.appendChild(orb);
+    }
+
+    /* suzuvchi kod belgilari */
+    for (let i = 0; i < 7; i++) {
+      const g = document.createElement("span");
+      g.className = "bg-deco__glyph";
+      g.textContent = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      g.style.left = 4 + Math.random() * 90 + "%";
+      g.style.top = 6 + Math.random() * 84 + "%";
+      g.style.fontSize = 12 + Math.random() * 22 + "px";
+      g.style.setProperty("--dur", 10 + Math.random() * 12 + "s");
+      g.style.setProperty("--delay", -Math.random() * 12 + "s");
+      g.style.setProperty("--rot", Math.random() * 24 - 12 + "deg");
+      deco.appendChild(g);
+    }
+
+    sec.prepend(deco);
+  });
+})();
+
