@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Ilyosjon Lutfiyev</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050810'/%3E%3Ctext x='7' y='23' font-family='monospace' font-size='20' fill='%2300ffa3'%3E%26gt;_%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d1424;
+      --muted: #5b6678;
+      --accent: #00a36c;
+      --border: #e2e7ef;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: #eef1f6;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px;
+      background: #050810;
+      z-index: 10;
+    }
+    .toolbar a, .toolbar button {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: none;
+      color: #f2f5fa;
+    }
+    .toolbar button { background: linear-gradient(135deg, #00ffa3, #00d4ff); color: #04110b; border: none; }
+    .page {
+      max-width: 800px;
+      margin: 24px auto;
+      background: #fff;
+      padding: 48px 52px;
+      box-shadow: 0 10px 40px rgba(15, 30, 60, 0.12);
+    }
+    h1 { font-family: "Space Grotesk", sans-serif; font-size: 30px; letter-spacing: -0.02em; }
+    .role { font-family: "JetBrains Mono", monospace; color: var(--accent); font-weight: 700; font-size: 14px; margin: 2px 0 10px; }
+    .contacts { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12.5px; color: var(--muted); }
+    .contacts a { color: var(--muted); text-decoration: none; }
+    .contacts b { color: var(--ink); font-weight: 600; }
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 26px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--border);
+    }
+    .item { margin-bottom: 12px; }
+    .item__head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .item__head h3 { font-size: 14px; font-weight: 600; }
+    .item__head span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+    .item p { color: var(--muted); font-size: 13px; }
+    .item a { color: var(--accent); text-decoration: none; font-size: 12px; }
+    .skills { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; }
+    .skills dt { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--accent); font-weight: 700; }
+    .skills dd { color: var(--muted); font-size: 13px; }
+    ul.flat { list-style: none; }
+    ul.flat li { color: var(--muted); font-size: 13px; padding-left: 16px; position: relative; }
+    ul.flat li::before { content: ">"; position: absolute; left: 0; color: var(--accent); font-family: "JetBrains Mono", monospace; }
+    @media print {
+      .toolbar { display: none; }
+      body { background: #fff; }
+      .page { margin: 0; max-width: none; box-shadow: none; padding: 24px 8mm; }
+      @page { size: A4; margin: 12mm; }
+    }
+    @media (max-width: 640px) { .page { padding: 28px 22px; } }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button onclick="window.print()">PDF sifatida saqlash</button>
+    <a href="index.html">← Saytga qaytish</a>
+  </div>
+
+  <main class="page">
+    <header style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+      <div>
+      <h1>Ilyosjon Lutfiyev</h1>
+      <p class="role">$ fullstack developer</p>
+      <div class="contacts">
+        <span><b>Tel:</b> <a href="tel:+998701350723">+998 70 135 07 23</a> · <a href="tel:+998915570723">+998 91 557 07 23</a></span>
+        <span><b>Email:</b> <a href="mailto:ilyoslutfiyev@gmail.com">ilyoslutfiyev@gmail.com</a></span>
+        <span><b>Telegram:</b> <a href="https://t.me/ilhomjonovich_723">@ilhomjonovich_723</a></span>
+        <span><b>GitHub:</b> <a href="https://github.com/Ilyos056">github.com/Ilyos056</a></span>
+        <span><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/ilyos-lutfiyev-394741350/">ilyos-lutfiyev</a></span>
+        <span><b>Manzil:</b> Toshkent, O'zbekiston</span>
+      </div>
+      </div>
+      <!-- shaxsiy rasm: img/photo.jpg — topilmasa ko'rinmaydi -->
+      <img src="img/photo.jpg" alt="Ilyosjon Lutfiyev"
+           style="width: 96px; height: 122px; object-fit: cover; object-position: 50% 18%; border-radius: 10px; border: 2px solid var(--border); flex-shrink: 0;"
+           onerror="if(!this.dataset.s){this.dataset.s=1;this.src='img/photo.png'}else{this.remove()}">
+    </header>
+
+    <h2>Haqimda</h2>
+    <p style="color: var(--muted)">
+      PDP University talabasi, fullstack yo'nalishida rivojlanayotgan dasturchi.
+      Backend'da Java/Spring Boot, frontend'da React bilan ishlayman; Telegram botlar,
+      PWA va Android ilovalar yarataman. Pearson BTEC Level 3 Full Stack Development
+      dasturini tamomlaganman. GitHub'da 24+ ochiq loyiham bor, hackathonlarda qatnashaman.
+    </p>
+
+    <h2>Ta'lim</h2>
+    <div class="item">
+      <div class="item__head"><h3>PDP University — Software Engineering</h3><span>Toshkent · davom etmoqda</span></div>
+    </div>
+    <div class="item">
+      <div class="item__head"><h3>Pearson BTEC Level 3 — Full Stack Development</h3><span>tamomlangan</span></div>
+      <p>Bitiruv loyihasi: CareTrack Clinic — tibbiy yozuvlarni boshqarish tizimi (MRMS).</p>
+    </div>
+
+    <h2>Texnologiyalar</h2>
+    <dl class="skills">
+      <dt>Backend</dt><dd>Java, Spring Boot, JDBC, Python, PostgreSQL, MySQL</dd>
+      <dt>Frontend</dt><dd>JavaScript, TypeScript, React, HTML/CSS, PWA</dd>
+      <dt>Mobile</dt><dd>Android, Capacitor (PWA → APK)</dd>
+      <dt>AI / CV</dt><dd>Python, OpenCV, Face Recognition</dd>
+      <dt>Bots</dt><dd>Telegram Bot API (Java, Python)</dd>
+      <dt>Tools</dt><dd>Git, GitHub, IntelliJ IDEA, Postman, Linux</dd>
+    </dl>
+
+    <h2>Tanlangan loyihalar</h2>
+    <div class="item">
+      <div class="item__head"><h3>CareTrack Clinic — MRMS</h3><a href="https://github.com/Ilyos056/caretrack-clinic">github.com/Ilyos056/caretrack-clinic</a></div>
+      <p>Klinika uchun tibbiy yozuvlar tizimi: bemorlar, qabullar, shifokorlar boshqaruvi. BTEC bitiruv loyihasi.</p>
+    </div>
+    <div class="item">
+      <div class="item__head"><h3>FIFA 24 Rating Manager</h3><a href="https://github.com/Ilyos056/fifa24-rating-manager">github.com/Ilyos056/fifa24-rating-manager</a></div>
+      <p>React SPA — AI reyting bashoratchisi, radar diagramma va FUT kartalari bilan.</p>
+    </div>
+    <div class="item">
+      <div class="item__head"><h3>Face Greeter</h3><a href="https://github.com/Ilyos056/face-greeter">github.com/Ilyos056/face-greeter</a></div>
+      <p>Yuzni tanish va aqlli salomlashish tizimi — UZ Combinator Buildathon loyihasi (Python, OpenCV).</p>
+    </div>
+    <div class="item">
+      <div class="item__head"><h3>Student Planner + Talaba Mobile</h3><a href="https://github.com/Ilyos056/student-planner">github.com/Ilyos056/student-planner</a></div>
+      <p>Talabalar uchun PWA kun rejalashtiruvchi (darslar, pomodoro, imtihonlar) va uning Capacitor'dagi Android versiyasi.</p>
+    </div>
+    <div class="item">
+      <div class="item__head"><h3>Attendance Bot</h3><a href="https://github.com/Ilyos056/attendance-bot">github.com/Ilyos056/attendance-bot</a></div>
+      <p>Davomatni avtomatik yurituvchi Telegram bot (Python).</p>
+    </div>
+
+    <h2>Yutuqlar</h2>
+    <ul class="flat">
+      <li>UZ Combinator Buildathon ishtirokchisi (Face Greeter loyihasi)</li>
+      <li>GitHub'da 24+ ochiq loyiha, 5+ dasturlash tili</li>
+      <li>Pearson BTEC Level 3 Full Stack Development bitiruvchisi</li>
+    </ul>
+
+    <h2>Tillar</h2>
+    <ul class="flat">
+      <li>O'zbek — ona tili · Rus — erkin · Ingliz — texnik daraja</li>
+    </ul>
+  </main>
+
+</body>
+</html>
