@@ -851,6 +851,23 @@ html.light .section--alt { background: rgba(236, 239, 245, 0.74); }
 .project__cover--4 { background: linear-gradient(135deg, rgba(0, 255, 163, 0.12), rgba(124, 92, 255, 0.09)); }
 .project__cover--5 { background: linear-gradient(135deg, rgba(0, 212, 255, 0.13), rgba(0, 255, 163, 0.08)); }
 .project__cover--6 { background: linear-gradient(135deg, rgba(124, 92, 255, 0.13), rgba(0, 212, 255, 0.08)); }
+.project__cover--7 { background: linear-gradient(135deg, rgba(255, 184, 77, 0.20), rgba(255, 122, 41, 0.10)); }
+
+/* jonli sayt belgisi */
+.project__type.is-live {
+  color: var(--accent);
+  border-color: rgba(0, 255, 163, 0.45);
+}
+.project__type.is-live::before {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: pulse 2s infinite;
+}
 
 .project__mono {
   font-family: var(--font-display);
