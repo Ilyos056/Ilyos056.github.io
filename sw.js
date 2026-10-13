@@ -1,6 +1,6 @@
 /* Service worker — offline rejim va tez yuklash.
    ⚠️ Fayllarni o'zgartirganda versiyani oshiring (v2 → v3 ...) */
-const CACHE = "ilyosdev-v3";
+const CACHE = "ilyosdev-v4";
 const ASSETS = [
   "./",
   "index.html",
