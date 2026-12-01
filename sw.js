@@ -1,63 +1,13 @@
-/* Service worker — offline rejim va tez yuklash.
-   ⚠️ Fayllarni o'zgartirganda versiyani oshiring (v2 → v3 ...) */
-const CACHE = "ilyosdev-v4";
-const ASSETS = [
-  "./",
-  "index.html",
-  "cv.html",
-  "css/style.css",
-  "js/main.js",
-  "manifest.json",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
-];
-
-self.addEventListener("install", (e) => {
-  e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
-  );
-});
-
+/* Eski PWA versiyasidan qolgan service worker'ni o'chiradi.
+   Avval saytga kirgan brauzerlar shu faylni yangilab oladi,
+   keshni tozalaydi va o'zini ro'yxatdan chiqaradi. */
+self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  const url = new URL(e.request.url);
-  /* tashqi so'rovlar (fonts, GitHub API) — to'g'ridan-to'g'ri tarmoqqa */
-  if (url.origin !== location.origin) return;
-
-  /* sahifa navigatsiyasi: avval tarmoq (yangilanish kelsin), bo'lmasa kesh */
-  if (e.request.mode === "navigate") {
-    e.respondWith(
-      fetch(e.request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-          return res;
-        })
-        .catch(() => caches.match(e.request).then((hit) => hit || caches.match("index.html")))
-    );
-    return;
-  }
-
-  /* statik fayllar: keshdan tez beriladi, fonda yangilanadi
-     (stale-while-revalidate — CSS/JS o'zgarishlari keyingi ochilishda keladi) */
-  e.respondWith(
-    caches.match(e.request).then((hit) => {
-      const fresh = fetch(e.request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-          return res;
-        })
-        .catch(() => hit);
-      return hit || fresh;
-    })
+      .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+      .then(() => self.registration.unregister())
+      .then(() => self.clients.matchAll())
+      .then((clients) => clients.forEach((c) => c.navigate(c.url)))
   );
 });
