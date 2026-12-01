@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CV — Ilyosjon Lutfiyev</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050810'/%3E%3Ctext x='7' y='23' font-family='monospace' font-size='20' fill='%2300ffa3'%3E%26gt;_%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0c0d'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='16' fill='%23fafaf9'%3EIL%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #0d1424;
-      --muted: #5b6678;
-      --accent: #00a36c;
-      --border: #e2e7ef;
+      --ink: #0c0c0d;
+      --muted: #66666d;
+      --accent: #2b59ff;
+      --border: #e6e5e3;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -22,7 +22,7 @@
       font-size: 13.5px;
       line-height: 1.6;
       color: var(--ink);
-      background: #eef1f6;
+      background: #f1f0ee;
     }
     .toolbar {
       position: sticky;
@@ -31,56 +31,57 @@
       justify-content: center;
       gap: 12px;
       padding: 14px;
-      background: #050810;
+      background: #0c0c0d;
       z-index: 10;
     }
     .toolbar a, .toolbar button {
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", sans-serif;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 500;
       padding: 9px 20px;
-      border-radius: 8px;
+      border-radius: 999px;
       cursor: pointer;
       text-decoration: none;
       border: 1px solid rgba(255,255,255,0.2);
       background: none;
       color: #f2f5fa;
     }
-    .toolbar button { background: linear-gradient(135deg, #00ffa3, #00d4ff); color: #04110b; border: none; }
+    .toolbar button { background: #fafaf9; color: #0c0c0d; border: none; }
     .page {
       max-width: 800px;
       margin: 24px auto;
       background: #fff;
       padding: 48px 52px;
-      box-shadow: 0 10px 40px rgba(15, 30, 60, 0.12);
+      box-shadow: 0 1px 2px rgba(12,12,13,.04), 0 8px 24px rgba(12,12,13,.06);
     }
-    h1 { font-family: "Space Grotesk", sans-serif; font-size: 30px; letter-spacing: -0.02em; }
-    .role { font-family: "JetBrains Mono", monospace; color: var(--accent); font-weight: 700; font-size: 14px; margin: 2px 0 10px; }
+    h1 { font-family: "Inter Tight", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; }
+    .role { color: var(--muted); font-weight: 500; font-size: 15px; margin: 2px 0 10px; }
     .contacts { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12.5px; color: var(--muted); }
     .contacts a { color: var(--muted); text-decoration: none; }
     .contacts b { color: var(--ink); font-weight: 600; }
     h2 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 15px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
+      letter-spacing: 0.06em;
+      color: var(--muted);
       margin: 26px 0 10px;
       padding-bottom: 5px;
-      border-bottom: 2px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
     .item { margin-bottom: 12px; }
     .item__head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .item__head h3 { font-size: 14px; font-weight: 600; }
     .item__head span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
     .item p { color: var(--muted); font-size: 13px; }
-    .item a { color: var(--accent); text-decoration: none; font-size: 12px; }
+    .item a { color: var(--muted); text-decoration: none; font-size: 12px; }
     .skills { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; }
-    .skills dt { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--accent); font-weight: 700; }
+    .skills dt { font-size: 13px; color: var(--ink); font-weight: 500; }
     .skills dd { color: var(--muted); font-size: 13px; }
     ul.flat { list-style: none; }
     ul.flat li { color: var(--muted); font-size: 13px; padding-left: 16px; position: relative; }
-    ul.flat li::before { content: ">"; position: absolute; left: 0; color: var(--accent); font-family: "JetBrains Mono", monospace; }
+    ul.flat li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
     @media print {
       .toolbar { display: none; }
       body { background: #fff; }
@@ -101,7 +102,7 @@
     <header style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
       <div>
       <h1>Ilyosjon Lutfiyev</h1>
-      <p class="role">$ fullstack developer</p>
+      <p class="role">Fullstack Developer</p>
       <div class="contacts">
         <span><b>Tel:</b> <a href="tel:+998701350723">+998 70 135 07 23</a> · <a href="tel:+998915570723">+998 91 557 07 23</a></span>
         <span><b>Email:</b> <a href="mailto:ilyoslutfiyev@gmail.com">ilyoslutfiyev@gmail.com</a></span>
@@ -119,10 +120,10 @@
 
     <h2>Haqimda</h2>
     <p style="color: var(--muted)">
-      PDP University talabasi, fullstack yo'nalishida rivojlanayotgan dasturchi.
-      Backend'da Java/Spring Boot, frontend'da React bilan ishlayman; Telegram botlar,
-      PWA va Android ilovalar yarataman. Pearson BTEC Level 3 Full Stack Development
-      dasturini tamomlaganman. GitHub'da 24+ ochiq loyiham bor, hackathonlarda qatnashaman.
+      Biznes uchun veb-saytlar, CRM/ERP tizimlar va Telegram botlar yaratuvchi fullstack dasturchi.
+      Backend'da Java/Spring Boot va Node.js, frontend'da React va Next.js bilan ishlayman.
+      Mijozlar uchun 3 ta jonli sayt ishlab chiqqanman. PDP University talabasi,
+      Pearson BTEC Level 3 Full Stack Development bitiruvchisi.
     </p>
 
     <h2>Ta'lim</h2>
@@ -136,18 +137,35 @@
 
     <h2>Texnologiyalar</h2>
     <dl class="skills">
-      <dt>Backend</dt><dd>Java, Spring Boot, JDBC, Python, PostgreSQL, MySQL</dd>
-      <dt>Frontend</dt><dd>JavaScript, TypeScript, React, HTML/CSS, PWA</dd>
+      <dt>Backend</dt><dd>Java, Spring Boot, Node.js, Express, Python</dd>
+      <dt>Ma'lumotlar</dt><dd>PostgreSQL, Supabase, Drizzle ORM, MySQL</dd>
+      <dt>Frontend</dt><dd>TypeScript, React, Next.js, Tailwind CSS, PWA</dd>
       <dt>Mobile</dt><dd>Android, Capacitor (PWA → APK)</dd>
       <dt>AI / CV</dt><dd>Python, OpenCV, Face Recognition</dd>
       <dt>Bots</dt><dd>Telegram Bot API (Java, Python)</dd>
-      <dt>Tools</dt><dd>Git, GitHub, IntelliJ IDEA, Postman, Linux</dd>
+      <dt>Tools</dt><dd>Git, GitHub, Vercel, Linux, IntelliJ IDEA, Postman</dd>
     </dl>
 
     <h2>Tanlangan loyihalar</h2>
     <div class="item">
       <div class="item__head"><h3>Eternal Sun Tour — jonli veb-sayt</h3><a href="https://www.eternalsuntour.uz/">eternalsuntour.uz</a></div>
-      <p>O'zbekiston bo'ylab hashamatli sayohatlar uchun real mijozga ishlab berilgan veb-sayt. .uz domenida ishlab turibdi.</p>
+      <p>Premium turoperator uchun sayt: turlar katalogi, ko'p tillilik, valyuta tanlash, admin panel (React, TypeScript, Supabase).</p>
+    </div>
+    <div class="item">
+      <div class="item__head"><h3>Metallio AI — landing</h3><a href="https://metallio-ai.vercel.app/">metallio-ai.vercel.app</a></div>
+      <p>Profnastil sexlari uchun ERP/CRM/POS tizimi landing sahifasi, interaktiv hisoblagich, 3 til (Next.js, Tailwind CSS).</p>
+    </div>
+    <div class="item">
+      <div class="item__head"><h3>Demir Profnastil — katalog va buyurtma</h3><a href="https://demir-profnastil.vercel.app/">demir-profnastil.vercel.app</a></div>
+      <p>Metall tom materiallari dileri uchun katalog, savat, admin panel va Telegram'ga buyurtma xabarlari (Next.js, Supabase).</p>
+    </div>
+    <div class="item">
+      <div class="item__head"><h3>XaridTop — B2B marketplace</h3><span>ishlanmoqda</span></div>
+      <p>Sanoat uskunalari, ijara va xizmatlar uchun marketplace: e'lonlar, admin panel, to'lovlar (Next.js, Drizzle, PostgreSQL).</p>
+    </div>
+    <div class="item">
+      <div class="item__head"><h3>Edu Center CRM</h3><span>yopiq loyiha</span></div>
+      <p>O'quv markazi uchun CRM + ERP: guruhlar, davomat, to'lovlar, hisobotlar (React, Express, PostgreSQL).</p>
     </div>
     <div class="item">
       <div class="item__head"><h3>CareTrack Clinic — MRMS</h3><a href="https://github.com/Ilyos056/caretrack-clinic">github.com/Ilyos056/caretrack-clinic</a></div>
@@ -173,7 +191,7 @@
     <h2>Yutuqlar</h2>
     <ul class="flat">
       <li>UZ Combinator Buildathon ishtirokchisi (Face Greeter loyihasi)</li>
-      <li>GitHub'da 24+ ochiq loyiha, 5+ dasturlash tili</li>
+      <li>Mijozlar uchun 3 ta jonli veb-sayt</li>
       <li>Pearson BTEC Level 3 Full Stack Development bitiruvchisi</li>
     </ul>
 
