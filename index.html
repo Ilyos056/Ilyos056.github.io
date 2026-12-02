@@ -52,6 +52,7 @@
         <a href="#work" data-i18n="nav.work">Ishlar</a>
         <a href="#services" data-i18n="nav.services">Xizmatlar</a>
         <a href="#about" data-i18n="nav.about">Haqimda</a>
+        <a href="#certs" data-i18n="nav.certs">Sertifikatlar</a>
         <a href="#contact" data-i18n="nav.contact">Aloqa</a>
       </nav>
       <div class="header__tools">
@@ -256,6 +257,49 @@
         </div>
       </div>
     </section>
+
+    <!-- ===== Certificates ===== -->
+    <section class="section" id="certs">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 data-i18n="certs.title">Sertifikatlar</h2>
+          <p data-i18n="certs.sub">Hackathonlar va kurslar. Kattaroq ko'rish uchun bosing.</p>
+        </div>
+        <div class="certs">
+          <button type="button" class="cert reveal" data-full="img/certs/national-ai.webp">
+            <span class="cert__img"><img src="img/certs/national-ai-sm.webp" alt="National AI Hackathon sertifikati" width="450" height="640" loading="lazy"></span>
+            <span class="cert__kind label" data-i18n="certs.hack">Hackathon</span>
+            <span class="cert__title">National AI Hackathon</span>
+            <span class="cert__meta" data-i18n="c1.meta">Digital.uz · IT Park · Noyabr 2026</span>
+          </button>
+          <button type="button" class="cert reveal" data-full="img/certs/paynet.webp">
+            <span class="cert__img"><img src="img/certs/paynet-sm.webp" alt="Paynet Hackathon 2026 sertifikati" width="640" height="355" loading="lazy"></span>
+            <span class="cert__kind label" data-i18n="certs.hack">Hackathon</span>
+            <span class="cert__title">Paynet Hackathon 2026</span>
+            <span class="cert__meta" data-i18n="c2.meta">Paynet · Certificate of Achievement</span>
+          </button>
+          <button type="button" class="cert reveal" data-full="img/certs/nasa-space-apps.webp">
+            <span class="cert__img"><img src="img/certs/nasa-space-apps-sm.webp" alt="NASA Space Apps Challenge sertifikati" width="640" height="494" loading="lazy"></span>
+            <span class="cert__kind label" data-i18n="certs.hack">Hackathon</span>
+            <span class="cert__title">NASA Space Apps Challenge</span>
+            <span class="cert__meta" data-i18n="c3.meta">NASA · Galactic Problem Solver · Oktabr 2025</span>
+          </button>
+          <button type="button" class="cert reveal" data-full="img/certs/express-42.webp">
+            <span class="cert__img"><img src="img/certs/express-42-sm.webp" alt="42.uz Express Backend sertifikati" width="431" height="640" loading="lazy"></span>
+            <span class="cert__kind label" data-i18n="certs.course">Kurs</span>
+            <span class="cert__title">Express Backend</span>
+            <span class="cert__meta" data-i18n="c4.meta">42.uz · May 2026</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Sertifikat">
+      <img src="" alt="">
+      <button type="button" class="icon-btn lightbox__close" aria-label="Yopish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </dialog>
 
     <!-- ===== Contact ===== -->
     <section class="contact" id="contact">

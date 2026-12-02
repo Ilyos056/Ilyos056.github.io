@@ -10,6 +10,7 @@ const I18N = {
     "nav.work": "Ishlar",
     "nav.services": "Xizmatlar",
     "nav.about": "Haqimda",
+    "nav.certs": "Sertifikatlar",
     "nav.contact": "Aloqa",
     "hero.status": "Yangi loyihalar uchun ochiqman",
     "hero.title": "Biznes uchun saytlar, tizimlar va botlar <em>yarataman.</em>",
@@ -57,6 +58,14 @@ const I18N = {
     "tl.btec": "Full Stack Development · bitiruv loyihasi CareTrack Clinic",
     "stack.data": "Ma'lumotlar",
     "stack.other": "Boshqa",
+    "certs.title": "Sertifikatlar",
+    "certs.sub": "Hackathonlar va kurslar. Kattaroq ko'rish uchun bosing.",
+    "certs.hack": "Hackathon",
+    "certs.course": "Kurs",
+    "c1.meta": "Digital.uz · IT Park · Noyabr 2026",
+    "c2.meta": "Paynet · Certificate of Achievement",
+    "c3.meta": "NASA · Galactic Problem Solver · Oktabr 2025",
+    "c4.meta": "42.uz · May 2026",
     "contact.title": "Loyihangiz bormi? Keling, gaplashamiz.",
     "contact.lead": "Odatda bir kun ichida javob beraman. Eng tezkor yo'l — Telegram.",
     "contact.cv": "CV",
@@ -67,6 +76,7 @@ const I18N = {
     "nav.work": "Work",
     "nav.services": "Services",
     "nav.about": "About",
+    "nav.certs": "Certificates",
     "nav.contact": "Contact",
     "hero.status": "Available for new projects",
     "hero.title": "I build websites, systems and bots <em>for businesses.</em>",
@@ -114,6 +124,14 @@ const I18N = {
     "tl.btec": "Full Stack Development · final project CareTrack Clinic",
     "stack.data": "Data",
     "stack.other": "Other",
+    "certs.title": "Certificates",
+    "certs.sub": "Hackathons and courses. Click to enlarge.",
+    "certs.hack": "Hackathon",
+    "certs.course": "Course",
+    "c1.meta": "Digital.uz · IT Park · November 2026",
+    "c2.meta": "Paynet · Certificate of Achievement",
+    "c3.meta": "NASA · Galactic Problem Solver · October 2025",
+    "c4.meta": "42.uz · May 2026",
     "contact.title": "Have a project? Let's talk.",
     "contact.lead": "I usually reply within a day. Telegram is the fastest way.",
     "contact.cv": "CV",
@@ -124,6 +142,7 @@ const I18N = {
     "nav.work": "Работы",
     "nav.services": "Услуги",
     "nav.about": "Обо мне",
+    "nav.certs": "Сертификаты",
     "nav.contact": "Контакты",
     "hero.status": "Открыт для новых проектов",
     "hero.title": "Создаю сайты, системы и ботов <em>для бизнеса.</em>",
@@ -171,6 +190,14 @@ const I18N = {
     "tl.btec": "Full Stack Development · выпускной проект CareTrack Clinic",
     "stack.data": "Данные",
     "stack.other": "Прочее",
+    "certs.title": "Сертификаты",
+    "certs.sub": "Хакатоны и курсы. Нажмите, чтобы увеличить.",
+    "certs.hack": "Хакатон",
+    "certs.course": "Курс",
+    "c1.meta": "Digital.uz · IT Park · Ноябрь 2026",
+    "c2.meta": "Paynet · Certificate of Achievement",
+    "c3.meta": "NASA · Galactic Problem Solver · Октябрь 2025",
+    "c4.meta": "42.uz · Май 2026",
     "contact.title": "Есть проект? Давайте обсудим.",
     "contact.lead": "Обычно отвечаю в течение дня. Быстрее всего — в Telegram.",
     "contact.cv": "Резюме",
@@ -262,6 +289,23 @@ if ("IntersectionObserver" in window) {
 } else {
   revealEls.forEach((el) => el.classList.add("in"));
 }
+
+/* ---------- sertifikat lightbox ---------- */
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = lightbox.querySelector("img");
+
+document.querySelectorAll(".cert").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const thumb = btn.querySelector("img");
+    lightboxImg.src = btn.dataset.full;
+    lightboxImg.alt = thumb.alt;
+    lightbox.showModal();
+  });
+});
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox || e.target.closest(".lightbox__close")) lightbox.close();
+});
+lightbox.addEventListener("close", () => lightboxImg.removeAttribute("src"));
 
 /* ---------- yil ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
