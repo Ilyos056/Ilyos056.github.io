@@ -217,6 +217,124 @@ function store(key, value) {
   }
 }
 
+/* ---------- API kontenti ----------
+   <meta name="api-base"> berilgan bo'lsa, loyihalar va sertifikatlar admin paneldan
+   (portfolio-api) olinadi. API ishlamasa, HTML'dagi statik kontent qoladi. */
+const API_BASE = (document.querySelector('meta[name="api-base"]')?.content || "").replace(/\/$/, "");
+const apiData = { projects: null, certificates: null };
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) node.setAttribute(k, v);
+  for (const c of children.flat()) if (c != null && c !== false && c !== "") node.append(c);
+  return node;
+}
+
+function arrowIcon() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", "M7 17 17 7M8 7h9v9");
+  svg.append(path);
+  return svg;
+}
+
+const pick = (obj, lang) => (obj && (obj[lang] || obj.uz)) || "";
+const hostOf = (url) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch (e) {
+    return url;
+  }
+};
+const ext = { target: "_blank", rel: "noopener" };
+
+function caseCard(p, lang) {
+  const dict = I18N[lang];
+  const img = p.image && el("img", { src: p.image, alt: p.title, width: 1200, height: 541, loading: "lazy" });
+  const shot = img && (p.url ? el("a", { class: "case__shot", href: p.url, "aria-label": p.title, ...ext }, img) : el("div", { class: "case__shot" }, img));
+  return el(
+    "article",
+    { class: "case reveal in" },
+    shot,
+    el(
+      "div",
+      {},
+      el(
+        "div",
+        { class: "case__top" },
+        el("h3", {}, p.title),
+        p.url && el("a", { class: "case__url", href: p.url, ...ext }, `${hostOf(p.url)} ↗`)
+      ),
+      el("p", {}, pick(p.description, lang)),
+      el("ul", { class: "tags" }, p.stack.map((s) => el("li", {}, s)), p.is_client && el("li", {}, dict["tag.client"]))
+    )
+  );
+}
+
+function projectRow(p, lang) {
+  const badge = pick(p.badge, lang);
+  const children = [
+    el("span", { class: "row__name" }, p.title, badge && " ", badge && el("small", {}, badge)),
+    el("span", { class: "row__desc" }, pick(p.description, lang)),
+    el("span", { class: "row__stack" }, p.stack.join(" · ")),
+    p.url ? el("span", { class: "row__arrow" }, arrowIcon()) : el("span"),
+  ];
+  return p.url ? el("a", { class: "row reveal in", href: p.url, ...ext }, children) : el("div", { class: "row reveal in" }, children);
+}
+
+function certCard(c, lang) {
+  const dict = I18N[lang];
+  return el(
+    "button",
+    { type: "button", class: "cert reveal in", "data-full": c.image || c.thumb },
+    el("span", { class: "cert__img" }, el("img", { src: c.thumb || c.image, alt: c.title, loading: "lazy" })),
+    el("span", { class: "cert__kind label" }, c.kind === "course" ? dict["certs.course"] : dict["certs.hack"]),
+    el("span", { class: "cert__title" }, c.title),
+    el("span", { class: "cert__meta" }, pick(c.meta, lang))
+  );
+}
+
+function renderApiContent(lang) {
+  if (apiData.projects) {
+    const featured = apiData.projects.filter((p) => p.kind === "featured");
+    const others = apiData.projects.filter((p) => p.kind !== "featured");
+    document.querySelector(".work").replaceChildren(...featured.map((p) => caseCard(p, lang)));
+    document.querySelector(".rows").replaceChildren(...others.map((p) => projectRow(p, lang)));
+  }
+  if (apiData.certificates) {
+    document.querySelector(".certs").replaceChildren(...apiData.certificates.map((c) => certCard(c, lang)));
+  }
+}
+
+async function loadApiContent() {
+  if (!API_BASE) return;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const get = async (path) => {
+      const res = await fetch(`${API_BASE}/api/public/${path}`, { signal: ctrl.signal });
+      if (!res.ok) throw new Error(res.status);
+      return (await res.json()).data;
+    };
+    const [projects, certificates] = await Promise.all([get("projects"), get("certificates")]);
+    // bo'sh javob statik kontentni o'chirib yubormasin
+    if (projects.length) apiData.projects = projects;
+    if (certificates.length) apiData.certificates = certificates;
+    renderApiContent(root.lang);
+  } catch (e) {
+    /* API ishlamayapti — statik kontent qoladi */
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function setLang(lang) {
   if (!LANGS.includes(lang)) lang = "uz";
   const dict = I18N[lang];
@@ -233,6 +351,7 @@ function setLang(lang) {
   });
   root.lang = lang;
   store("lang", lang);
+  renderApiContent(lang);
 }
 
 document.querySelectorAll("[data-lang]").forEach((b) => {
@@ -294,18 +413,20 @@ if ("IntersectionObserver" in window) {
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = lightbox.querySelector("img");
 
-document.querySelectorAll(".cert").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const thumb = btn.querySelector("img");
-    lightboxImg.src = btn.dataset.full;
-    lightboxImg.alt = thumb.alt;
-    lightbox.showModal();
-  });
+// API'dan qayta chizilgan kartochkalar ham ishlashi uchun delegatsiya
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".cert");
+  if (!btn) return;
+  lightboxImg.src = btn.dataset.full;
+  lightboxImg.alt = btn.querySelector("img")?.alt || "";
+  lightbox.showModal();
 });
 lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox || e.target.closest(".lightbox__close")) lightbox.close();
 });
 lightbox.addEventListener("close", () => lightboxImg.removeAttribute("src"));
+
+loadApiContent();
 
 /* ---------- yil ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
